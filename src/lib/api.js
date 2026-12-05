@@ -5,7 +5,7 @@ export const norm = (s) =>
   s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 
 async function panggil(params, signal) {
-  const url = new URL(CONFIG.apiUrl);
+  const url = new URL(CONFIG.apiUrl, window.location.origin);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
   const res = await fetch(url, { signal });
   if (!res.ok) throw new Error('Gagal terhubung ke server.');
