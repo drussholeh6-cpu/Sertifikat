@@ -24,9 +24,13 @@ export default function SearchPanel({ onLihat, onUnduh, onReset, sibuk }) {
         hasil,
         pesan: hasil.length ? `${hasil.length} nama ditemukan. Pastikan namamu sesuai.` : '',
       });
-    } catch {
+    } catch (error) {
       if (ctrl.signal.aborted) return;
-      setState({ status: 'error', hasil: [], pesan: 'Gagal terhubung ke server. Coba lagi beberapa saat.' });
+      setState({
+        status: 'error',
+        hasil: [],
+        pesan: error instanceof Error ? error.message : 'Gagal terhubung ke server. Coba lagi beberapa saat.',
+      });
     }
   }
 

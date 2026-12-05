@@ -8,9 +8,15 @@ async function panggil(params, signal) {
   const url = new URL(CONFIG.apiUrl, window.location.origin);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
   const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error('Gagal terhubung ke server.');
-  const json = await res.json();
-  if (!json.ok) throw new Error(json.error || 'Gagal memuat data.');
+  let json;
+  try {
+    json = await res.json();
+  } catch {
+    throw new Error(`Endpoint tidak mengirim JSON (HTTP ${res.status}). Periksa deployment /api di Vercel.`);
+  }
+  if (!res.ok || !json.ok) {
+    throw new Error(json.error || `Permintaan gagal (HTTP ${res.status}).`);
+  }
   return json;
 }
 
